@@ -1,0 +1,26 @@
+{
+  "classics": [
+    {"key": "fallback-pride", "title": "Pride and Prejudice", "author": "Jane Austen", "year": 1813, "cover_id": null},
+    {"key": "fallback-jane-eyre", "title": "Jane Eyre", "author": "Charlotte Brontë", "year": 1847, "cover_id": null},
+    {"key": "fallback-moby-dick", "title": "Moby-Dick", "author": "Herman Melville", "year": 1851, "cover_id": null},
+    {"key": "fallback-great-expectations", "title": "Great Expectations", "author": "Charles Dickens", "year": 1861, "cover_id": null}
+  ],
+  "scifi": [
+    {"key": "fallback-frankenstein", "title": "Frankenstein", "author": "Mary Shelley", "year": 1818, "cover_id": null},
+    {"key": "fallback-20000-leagues", "title": "Twenty Thousand Leagues Under the Seas", "author": "Jules Verne", "year": 1870, "cover_id": null},
+    {"key": "fallback-time-machine", "title": "The Time Machine", "author": "H. G. Wells", "year": 1895, "cover_id": null},
+    {"key": "fallback-war-worlds", "title": "The War of the Worlds", "author": "H. G. Wells", "year": 1898, "cover_id": null}
+  ],
+  "modern": [
+    {"key": "fallback-lord-flies", "title": "Lord of the Flies", "author": "William Golding", "year": 1954, "cover_id": null},
+    {"key": "fallback-mockingbird", "title": "To Kill a Mockingbird", "author": "Harper Lee", "year": 1960, "cover_id": null},
+    {"key": "fallback-solitude", "title": "One Hundred Years of Solitude", "author": "Gabriel García Márquez", "year": 1967, "cover_id": null},
+    {"key": "fallback-beloved", "title": "Beloved", "author": "Toni Morrison", "year": 1987, "cover_id": null}
+  ],
+  "digital": [
+    {"key": "fallback-life-of-pi", "title": "Life of Pi", "author": "Yann Martel", "year": 2001, "cover_id": null},
+    {"key": "fallback-kite-runner", "title": "The Kite Runner", "author": "Khaled Hosseini", "year": 2003, "cover_id": null},
+    {"key": "fallback-hunger-games", "title": "The Hunger Games", "author": "Suzanne Collins", "year": 2008, "cover_id": null},
+    {"key": "fallback-martian", "title": "The Martian", "author": "Andy Weir", "year": 2011, "cover_id": null}
+  ]
+}
