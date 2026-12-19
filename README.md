@@ -288,8 +288,8 @@ Automated tests are in `tests/Feature`. Fill in the **Actual result** column fro
 
 ## 14. Team and work distribution
 
-| Member | Role | Main files |
-|--------|------|------------|
+| Member         | Role | Main files |
+|----------------|------|------------|
 | Lean Morandante| Project Lead / Quality Assurance Lead | `ReadingLog` model, policy, requests, controller, migration, `tests/` |
 |Hazel Ann Negros| Technical Lead (Backend) | `OpenLibraryService`, `StoryController`, `PasswordCodeController`, `routes/web.php`, `config/narrative.php` |
 |Jared Alquizar | Technical Lead (Frontend) | `story.tsx`, `library/index.tsx`, `log-dialog.tsx`, `book-search.tsx`, `types/library.ts` |
