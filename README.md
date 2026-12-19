@@ -156,22 +156,45 @@ Measure with the Books page footer ("loaded in X ms") and with Chrome DevTools â
 
 > **Windows:** the lightweight PHP installed by `laravel new` has no PostgreSQL driver. Use a full PHP build and enable `pdo_pgsql` and `pgsql` in `php.ini`. Check with `php -m | findstr pgsql`. Keep the project outside OneDrive (for example `C:\Projects`).
 
-### Install
 
-```bash
+### Clone the repository
+
+Open PowerShell or the VS Code terminal:
+
+```powershell
 git clone https://github.com/hazel-190/library-log-110.git
 cd library-log-110
+```
 
+### Install dependencies
+
+Install the PHP and JavaScript dependencies:
+
+```powershell
 composer install
-npm install
+npm.cmd install
+```
 
-cp .env.example .env        # PowerShell: copy .env.example .env
+### Create your local environment file
+
+Copy the example configuration:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Generate your application's encryption key:
+
+```powershell
 php artisan key:generate
 ```
 
-### Configure `.env`
+### Configure PostgreSQL
 
-Create an empty PostgreSQL database named `library_log`, then set:
+1. Open PostgreSQL using pgAdmin or your preferred PostgreSQL tool.
+2. Create a new database named `library_log`.
+3. Open the project's `.env` file in VS Code.
+4. Update the database settings using your own PostgreSQL credentials:
 
 ```dotenv
 DB_CONNECTION=pgsql
@@ -180,45 +203,40 @@ DB_PORT=5432
 DB_DATABASE=library_log
 DB_USERNAME=postgres
 DB_PASSWORD=your_password
-
-APP_TIMEZONE=Asia/Manila
-SESSION_DRIVER=database
-CACHE_STORE=database
-
-OPEN_LIBRARY_URL=https://openlibrary.org
-OPEN_LIBRARY_CACHE_HOURS=6
 ```
 
-**Optional, real reset-code emails (Gmail):** turn on 2-Step Verification, create an app password at <https://myaccount.google.com/apppasswords>, then set:
+Replace `your_password` with your local PostgreSQL password.
 
-```dotenv
-MAIL_MAILER=smtp
-MAIL_HOST=smtp.gmail.com
-MAIL_PORT=587
-MAIL_USERNAME=youraddress@gmail.com
-MAIL_PASSWORD=your_16_character_app_password
-MAIL_FROM_ADDRESS=youraddress@gmail.com
-MAIL_FROM_NAME="Library Log"
-```
+The `.env` file is local to your computer and must never be committed to Git.
 
-With the default `MAIL_MAILER=log`, the code is written to `storage/logs/laravel.log`, which is enough for testing. Never commit `.env`.
+### Run database migrations
 
-### Create the tables and run
+Create the required database tables:
 
-```bash
+```powershell
 php artisan migrate
+```
+
+### Start the application
+
+Run the development environment:
+
+```powershell
 composer run dev
 ```
 
-Open <http://localhost:8000>, click **Create new account**, and start logging books.
+This starts the configured Laravel development processes.
 
-### Run the tests
+Open the application at:
 
-```bash
+<http://127.0.0.1:8000>
+
+### Optional: Run automated tests
+
+```powershell
 php artisan test
 ```
 
----
 
 ## 10. Project structure
 
