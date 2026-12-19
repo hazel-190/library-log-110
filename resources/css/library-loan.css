@@ -113,3 +113,14 @@
     gap: 0.5rem;
     margin-top: 1.25rem;
 }
+
+.ll-root .ll-dialog h2,
+.ll-dialog #ll-dialog-title {
+    color: #f3ead8 !important;
+    opacity: 1 !important;
+}
+
+.ll-root .ll-dialog .ll-muted {
+    color: rgba(232, 239, 233, 0.75) !important;
+    opacity: 1 !important;
+}
