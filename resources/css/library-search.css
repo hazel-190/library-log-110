@@ -1,0 +1,72 @@
+/* Search bar in the top header */
+.ll-root .ll-nav {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(12, 24, 19, 0.92);
+    backdrop-filter: blur(8px);
+}
+
+.ll-root .ll-nav .ll-nav-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex: 1 1 16rem;
+    max-width: 26rem;
+    margin: 0 0.75rem;
+}
+
+.ll-root .ll-nav .ll-nav-search .ll-search-icon {
+    position: absolute;
+    left: 0.8rem;
+    width: 1rem;
+    height: 1rem;
+    color: #9db5a8;
+    pointer-events: none;
+}
+
+.ll-root .ll-nav .ll-nav-search input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.5rem 2.4rem;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    color: inherit;
+    font: inherit;
+}
+.ll-root .ll-nav .ll-nav-search input:focus {
+    outline: 2px solid #4aa57c;
+    outline-offset: 1px;
+}
+
+.ll-root .ll-nav .ll-nav-search .ll-search-clear {
+    all: unset;
+    position: absolute;
+    right: 0.45rem;
+    display: grid;
+    place-items: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.14);
+    color: inherit;
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+}
+.ll-root .ll-nav .ll-nav-search .ll-search-clear:hover {
+    background: rgba(255, 255, 255, 0.26);
+}
+.ll-root .ll-nav .ll-nav-search .ll-search-clear:focus-visible {
+    outline: 2px solid #4aa57c;
+}
+
+@media (max-width: 700px) {
+    .ll-root .ll-nav .ll-nav-search {
+        order: 5;
+        flex-basis: 100%;
+        max-width: none;
+        margin: 0.4rem 0 0;
+    }
+}

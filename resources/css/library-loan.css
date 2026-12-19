@@ -1,0 +1,115 @@
+.ll-summary {
+    margin: 0.75rem 0;
+    padding: 0.6rem 0.9rem;
+    border-radius: 8px;
+    background: #eef4ff;
+    color: #1e3a8a;
+    font-size: 0.95rem;
+}
+.ll-summary.alert {
+    background: #fdecec;
+    color: #991b1b;
+}
+.ll-summary a {
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.ll-loan {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+    margin: 0.4rem 0;
+    padding: 0.4rem 0.6rem;
+    border-left: 4px solid #94a3b8;
+    border-radius: 4px;
+    background: #f1f5f9;
+    font-size: 0.875rem;
+}
+.ll-loan.out { border-color: #3b82f6; background: #eff6ff; }
+.ll-loan.soon { border-color: #f59e0b; background: #fffbeb; }
+.ll-loan.today { border-color: #f97316; background: #fff7ed; }
+.ll-loan.overdue { border-color: #dc2626; background: #fef2f2; color: #991b1b; }
+.ll-loan.returned { border-color: #16a34a; background: #f0fdf4; color: #166534; }
+
+.ll-row-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    align-items: flex-start;
+}
+
+.ll-dialog {
+    width: min(32rem, calc(100vw - 2rem));
+    max-height: calc(100vh - 2rem);
+    padding: 1.25rem;
+    border: 0;
+    border-radius: 12px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    overflow-y: auto;
+}
+.ll-dialog::backdrop {
+    background: rgba(15, 23, 42, 0.55);
+}
+.ll-dialog h2 {
+    margin: 0 0 0.15rem;
+    font-size: 1.2rem;
+}
+
+.ll-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin-top: 0.8rem;
+}
+.ll-field > span {
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+.ll-field input,
+.ll-field select,
+.ll-field textarea {
+    padding: 0.5rem 0.6rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font: inherit;
+    background: #fff;
+    color: inherit;
+}
+.ll-field input:focus,
+.ll-field select:focus,
+.ll-field textarea:focus {
+    outline: 2px solid #3b82f6;
+    outline-offset: 1px;
+}
+.ll-error {
+    color: #b91c1c;
+    font-size: 0.8rem;
+}
+
+.ll-check {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    font-weight: 600;
+}
+
+.ll-loan-fields {
+    margin: 0.75rem 0 0;
+    padding: 0.25rem 0.9rem 0.9rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+.ll-loan-fields legend {
+    padding: 0 0.4rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.ll-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+}

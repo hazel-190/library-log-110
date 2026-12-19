@@ -1,0 +1,141 @@
+/* Login and register: a green box floating over a dimmed bookshelf */
+
+body:has(.ll-auth) {
+    background: #0b1712;
+}
+
+.ll-root .ll-auth {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    min-height: 100vh;
+    margin: 0;
+    padding: 2rem 1rem;
+    overflow: hidden;
+    background: #0b1712;
+}
+
+/* The background wall of books */
+.ll-root .ll-auth-shelf {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    gap: 0.75rem;
+    padding: 0.75rem 0;
+    filter: blur(2px) saturate(0.8);
+    transform: scale(1.04);
+}
+.ll-root .ll-auth-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    height: 15%;
+    padding-bottom: 4px;
+    border-bottom: 6px solid #5a3d27;
+    overflow: hidden;
+}
+.ll-root .ll-auth-row span {
+    flex: 0 0 auto;
+    border-radius: 3px 3px 0 0;
+    box-shadow: inset -4px 0 0 rgba(0, 0, 0, 0.18);
+}
+
+/* Dark layer over the books so the box stands out */
+.ll-root .ll-auth::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: rgba(6, 14, 10, 0.72);
+}
+
+/* The floating box */
+.ll-root .ll-auth-panel {
+    position: relative;
+    z-index: 2;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 28rem;
+    padding: 2rem 1.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    background: #16261f;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+}
+
+.ll-root .ll-auth-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    position: static;
+    transform: none;
+    background: none;
+    text-align: center;
+}
+.ll-root .ll-auth-brand h1 {
+    margin: 0.6rem 0 0.4rem;
+    font-size: 2.1rem;
+    line-height: 1.1;
+}
+.ll-root .ll-auth-brand p {
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+/* The form sits inside the box, so it needs no card of its own */
+.ll-root .ll-auth-card {
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    position: static;
+    transform: none;
+    border: 0;
+    background: none;
+    box-shadow: none;
+}
+
+/* Fill the whole browser window, not just the narrow column */
+html:has(.ll-auth),
+body:has(.ll-auth) {
+    margin: 0;
+    background: #0b1712;
+}
+
+.ll-root .ll-auth {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    width: 100vw;
+    height: 100vh;
+    min-height: 0;
+    overflow-y: auto;
+    align-items: flex-start;
+}
+
+.ll-root .ll-auth-shelf,
+.ll-root .ll-auth::after {
+    position: fixed;
+}
+
+.ll-root .ll-auth-panel {
+    margin: auto;
+}
+
+
+.ll-root .ll-auth-shelf {
+    background: url('/images/library-bg.jpg') center / cover no-repeat;
+    filter: blur(1.5px) saturate(0.9);
+}
+.ll-root .ll-auth-shelf .ll-auth-row {
+    display: none;
+}
