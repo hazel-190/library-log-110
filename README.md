@@ -290,10 +290,10 @@ Automated tests are in `tests/Feature`. Fill in the **Actual result** column fro
 
 | Member | Role | Main files |
 |--------|------|------------|
-| [Name] | Project Lead / Quality Assurance Lead | `ReadingLog` model, policy, requests, controller, migration, `tests/` |
-| [Name] | Technical Lead (Backend) | `OpenLibraryService`, `StoryController`, `PasswordCodeController`, `routes/web.php`, `config/narrative.php` |
-| [Name] | Technical Lead (Frontend) | `story.tsx`, `library/index.tsx`, `log-dialog.tsx`, `book-search.tsx`, `types/library.ts` |
-| [Name] | Documentation & Styling Lead | `library-theme.css`, `shell`, `book-card`, `chapter-section`, auth pages, README and report |
+| Lean Morandante| Project Lead / Quality Assurance Lead | `ReadingLog` model, policy, requests, controller, migration, `tests/` |
+|Hazel Ann Negros| Technical Lead (Backend) | `OpenLibraryService`, `StoryController`, `PasswordCodeController`, `routes/web.php`, `config/narrative.php` |
+|Jared Alquizar | Technical Lead (Frontend) | `story.tsx`, `library/index.tsx`, `log-dialog.tsx`, `book-search.tsx`, `types/library.ts` |
+| Christen Joy D.dadios| Documentation & Styling Lead | `library-theme.css`, `shell`, `book-card`, `chapter-section`, auth pages, README and report |
 
 ---
 
