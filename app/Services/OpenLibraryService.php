@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Http;
@@ -10,6 +11,11 @@ use Illuminate\Support\Facades\Log;
 class OpenLibraryService
 {
     private const FIELDS = 'key,title,author_name,first_publish_year,cover_i';
+
+    /** After a failed connection, skip Open Library for this many minutes. */
+    private const PAUSE_MINUTES = 5;
+
+    private const PAUSE_KEY = 'openlibrary:paused';
 
     /** Books for one chapter. Returns ['books', 'hasMore', 'source'] */
     public function chapter(string $slug, int $page = 1): array
@@ -28,7 +34,7 @@ class OpenLibraryService
             $payload = $this->request([
                 'q' => $chapter['query'],
                 'sort' => 'editions',
-            ], $page);
+            ], $page, respectPause: true);
 
             // Chapters change slowly: cache for the configured number of hours.
             Cache::put($key, $payload, now()->addHours(config('narrative.cache_hours')));
@@ -58,7 +64,8 @@ class OpenLibraryService
         }
 
         try {
-            $payload = $this->request(['q' => $query], $page);
+            // A search is something the person just asked for, so always try.
+            $payload = $this->request(['q' => $query], $page, respectPause: false);
             Cache::put($key, $payload, now()->addHour());
 
             return $payload + ['source' => 'api'];
@@ -69,20 +76,34 @@ class OpenLibraryService
         }
     }
 
-    private function request(array $params, int $page): array
+    private function request(array $params, int $page, bool $respectPause): array
     {
+        if ($respectPause && Cache::has(self::PAUSE_KEY)) {
+            throw new \RuntimeException('Open Library is paused after a recent connection failure.');
+        }
+
         $perPage = config('narrative.per_page');
         $maxPages = config('narrative.max_pages');
 
-        $response = Http::timeout(8)
-            ->retry(2, 200)
-            ->withHeaders(['User-Agent' => 'LibraryLog/1.0 (student project)'])
-            ->get(config('narrative.base_url') . '/search.json', $params + [
-                'fields' => self::FIELDS,
-                'limit' => $perPage,
-                'page' => $page,
-            ])
-            ->throw();
+        try {
+            $response = Http::connectTimeout(3)
+                ->timeout(5)
+                ->withHeaders(['User-Agent' => 'LibraryLog/1.0 (student project)'])
+                ->get(config('narrative.base_url') . '/search.json', $params + [
+                    'fields' => self::FIELDS,
+                    'limit' => $perPage,
+                    'page' => $page,
+                ])
+                ->throw();
+        } catch (ConnectionException $e) {
+            // Could not reach the site at all: stop trying for a few minutes.
+            Cache::put(self::PAUSE_KEY, true, now()->addMinutes(self::PAUSE_MINUTES));
+
+            throw $e;
+        }
+
+        // It worked, so make sure the pause is off.
+        Cache::forget(self::PAUSE_KEY);
 
         $books = collect($response->json('docs', []))
             ->filter(fn ($d) => ! empty($d['key']) && ! empty($d['title']))
