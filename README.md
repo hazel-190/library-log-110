@@ -6,7 +6,7 @@ Caraga State University · College of Computing and Information Sciences
 Library Log is a single-page web app for students who read. It tells a story of four literary eras using live data from the Open Library API, and gives every student a personal, login-protected reading log with full CRUD.
 
 - **Git repository:** https://github.com/hazel-190/library-log-110
-- **Section / group:** [FILL IN]
+- **Section / group:** IT 110 CSIJ1
 
 ---
 
