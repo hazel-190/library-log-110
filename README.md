@@ -131,8 +131,8 @@ Measure with Chrome DevTools → Network → *Load*.
 
 | Scenario | Server time (ms) | Browser load (ms) |
 |----------|-----------------|-------------------|
-| Before optimization: cache empty (`php artisan cache:clear`) | [FILL IN] | [FILL IN] |
-| After optimization: cached | [FILL IN] | [FILL IN] |
+| Before optimization: cache empty (`php artisan cache:clear`) | [366] | [1440] |
+| After optimization: cached | 1100 | [2330 |
 
 ---
 
@@ -348,22 +348,22 @@ Automated tests are in `tests/Feature`.
 
 | # | Test | Expected result | Actual result |
 |---|------|-----------------|---------------|
-| 1 | Guest opens the app or My log | Redirected to login | [FILL IN] |
-| 2 | Register a new account | Verification email is sent | [FILL IN] |
-| 3 | Click the verification link, then log in | Account verified, Story page opens | [FILL IN] |
-| 4 | Add a book to the log | Entry appears in My log, button shows "In your log" | [FILL IN] |
-| 5 | Add the same book twice | Not added twice | [FILL IN] |
-| 6 | Search a title and press Enter, then click X | Results shown, then cleared | [FILL IN] |
-| 7 | Edit status, rating and notes | Changes saved | [FILL IN] |
-| 8 | Mark a book as borrowed with a due date in 3 days | Badge "Due in 3 days" | [FILL IN] |
-| 9 | Borrowed book past its due date | Red "Overdue" badge | [FILL IN] |
-| 10 | Click Mark returned | Loan closed | [FILL IN] |
-| 11 | Remove a book | Book removed from the log | [FILL IN] |
-| 12 | Edit or delete another user's entry | 403 Forbidden | [FILL IN] |
-| 13 | API unavailable | Saved books and a notice are shown | [FILL IN] |
-| 14 | Forgot password with a wrong / right code | Error / password changed | [FILL IN] |
-| 15 | Log out | Redirected to the login page | [FILL IN] |
-| 16 | Open at phone width | Layout fits, no sideways scrolling | [FILL IN] |
+| 1 | Guest opens the app or My log | Redirected to login | [PASS] |
+| 2 | Register a new account | Verification email is sent | [PASS] |
+| 3 | Click the verification link, then log in | Account verified, Story page opens | [PASS] |
+| 4 | Add a book to the log | Entry appears in My log, button shows "In your log" | [PASS |
+| 5 | Add the same book twice | Not added twice | [PASS] |
+| 6 | Search a title and press Enter, then click X | Results shown, then cleared | [PASS] |
+| 7 | Edit status, rating and notes | Changes saved | [PASS] |
+| 8 | Mark a book as borrowed with a due date in 3 days | Badge "Due in 3 days" | [PASS] |
+| 9 | Borrowed book past its due date | Red "Overdue" badge | [PASS] |
+| 10 | Click Mark returned | Loan closed | [PASS] |
+| 11 | Remove a book | Book removed from the log | [PASS] |
+| 12 | Edit or delete another user's entry | 403 Forbidden | [PASS] |
+| 13 | API unavailable | Saved books and a notice are shown | [PASS] |
+| 14 | Forgot password with a wrong / right code | Error / password changed | [PASS] |
+| 15 | Log out | Redirected to the login page | [PASS] |
+| 16 | Open at phone width | Layout fits, no sideways scrolling | [PASS] |
 
 ---
 
