@@ -1,0 +1,206 @@
+/* Layout: sidebar on the left, page on the right */
+.ll-shell {
+    display: grid;
+    grid-template-columns: 16.5rem minmax(0, 1fr);
+    min-height: 100vh;
+}
+
+.ll-sidebar {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    height: 100vh;
+    padding: 1.1rem 1rem;
+    overflow-y: auto;
+    background: #0a1510;
+    border-right: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.ll-sidebar .ll-sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.25rem 0.4rem;
+    color: inherit;
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.ll-sidebar .ll-side-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+.ll-sidebar .ll-side-links a {
+    padding: 0.55rem 0.75rem;
+    border-radius: 8px;
+    color: inherit;
+    text-decoration: none;
+    opacity: 0.8;
+}
+.ll-sidebar .ll-side-links a:hover {
+    background: rgba(255, 255, 255, 0.06);
+    opacity: 1;
+}
+.ll-sidebar .ll-side-links a.active {
+    background: rgba(255, 255, 255, 0.1);
+    font-weight: 600;
+    opacity: 1;
+}
+
+.ll-sidebar .ll-sidebar-user {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-top: auto;
+    padding-top: 0.9rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.9rem;
+}
+.ll-sidebar .ll-sidebar-user button {
+    all: unset;
+    box-sizing: border-box;
+    padding: 0.5rem 0.75rem;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.06);
+    cursor: pointer;
+    text-align: center;
+}
+.ll-sidebar .ll-sidebar-user button:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+/* Header now holds only the search, in the middle */
+.ll-root .ll-nav .ll-nav-inner {
+    justify-content: center;
+}
+.ll-root .ll-nav .ll-nav-search {
+    max-width: 34rem;
+    margin: 0;
+}
+
+/* Chapters inside the sidebar */
+.ll-rail {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+.ll-rail-title {
+    margin: 0 0 0.6rem 0.4rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.55;
+}
+.ll-rail nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.ll-rail .ll-rail-item {
+    --accent: #c9a24b;
+    display: block;
+    box-sizing: border-box;
+    padding: 0.7rem 0.8rem;
+    border-left: 3px solid transparent;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.04);
+    color: inherit;
+    text-decoration: none;
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease;
+}
+.ll-rail .ll-rail-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+.ll-rail .ll-rail-item.active {
+    border-left-color: var(--accent);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.ll-rail-top {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+}
+.ll-rail-top em {
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-style: normal;
+    font-weight: 700;
+}
+.ll-rail-top strong {
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.ll-rail-more {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s ease;
+}
+.ll-rail-more > span {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    overflow: hidden;
+}
+.ll-rail-item.active .ll-rail-more {
+    grid-template-rows: 1fr;
+}
+.ll-rail-more small {
+    font-size: 0.8rem;
+    line-height: 1.4;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+.ll-rail-more small:first-child {
+    margin-top: 0.6rem;
+    color: var(--accent);
+    font-weight: 600;
+}
+.ll-rail-item.active .ll-rail-more small {
+    opacity: 0.85;
+}
+
+.ll-story-chapters [id] {
+    scroll-margin-top: 5.5rem;
+}
+
+/* Small windows and phones: sidebar goes on top */
+@media (max-width: 900px) {
+    .ll-shell {
+        grid-template-columns: 1fr;
+    }
+    .ll-sidebar {
+        position: static;
+        height: auto;
+        overflow: visible;
+        border-right: 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .ll-sidebar .ll-side-links {
+        flex-direction: row;
+    }
+    .ll-sidebar .ll-sidebar-user {
+        margin-top: 0;
+    }
+    .ll-rail nav {
+        flex-direction: row;
+        overflow-x: auto;
+    }
+    .ll-rail .ll-rail-item {
+        flex: 0 0 auto;
+    }
+    .ll-rail-more {
+        display: none;
+    }
+}
